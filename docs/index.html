@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the DevNotepads and see how they share work, from writing a spec and planning tasks to building prototypes and running tests.">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>DevNotepads — The developer toolkit that works together</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">≡</span>DevNotepads<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#products">Products</a><a href="#workflow">Workflow</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> The developer toolkit</p>
+      <h1 id="hero-title">Independent tools.<br><em>Connected work.</em></h1>
+      <p class="lede">Use each Notepad on its own, or let them share work on your PC. Turn a spec into a plan, test a prototype, and see which requirements pass.</p>
+      <div class="actions"><a class="button primary" href="#products">Explore the Notepads</a><a class="button secondary" href="#workflow">See the workflow</a></div>
+    </div>
+    <figure class="hero-diagram">
+      <figcaption>THE CONNECTED TOOLKIT</figcaption>
+      <p class="sr-only">Spec sends milestones to Plan. Vibe requests test runs from Test. Test sends results back to Spec.</p>
+      <div class="diagram-products">
+        <a class="diagram-spec" href="#spec"><img class="diagram-logo" src="logos/spec.png" alt="" width="32" height="32" decoding="async">Spec</a>
+        <span class="diagram-handoff diagram-milestones" aria-hidden="true">Milestones<span class="diagram-arrow">→</span></span>
+        <a class="diagram-plan" href="#plan"><img class="diagram-logo" src="logos/plan.png" alt="" width="32" height="32" decoding="async">Plan</a>
+        <a class="diagram-vibe" href="#vibe"><img class="diagram-logo" src="logos/vibe.png" alt="" width="32" height="32" decoding="async">Vibe</a>
+        <span class="diagram-handoff diagram-tests" aria-hidden="true"><span class="diagram-arrow">←</span>Test request</span>
+        <a class="diagram-test" href="#test"><img class="diagram-logo" src="logos/test.png" alt="" width="32" height="32" decoding="async">Test</a>
+        <span class="diagram-handoff diagram-results" aria-hidden="true"><span class="diagram-arrow">↑</span>Results</span>
+      </div>
+      <p class="diagram-note"><a href="#integrations">See how all nine apps connect</a></p>
+    </figure>
+  </section>
+
+  <section class="catalogue section" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <p class="eyebrow"><span></span> Product directory</p>
+      <div class="section-intro"><h2 id="products-title">Meet the Notepads.</h2><p>Pick the tool for the job, or connect them as your workflow grows.</p></div>
+      <div class="product-grid">
+        <details class="product spec" id="spec"><summary><img class="product-logo" src="logos/spec.png" alt="" width="48" height="48" decoding="async"><span><small>Specify</small><strong>Spec Notepad</strong><span class="product-description">Write, dry-run and sign off your software spec in Markdown.</span></span></summary><div class="product-extra">Keep numbered requirements, acceptance criteria, journeys and milestones with your source. Generate <code>AGENTS.md</code> and <code>CLAUDE.md</code>, share individual requirements and check how closely the code follows the spec.</div></details>
+        <details class="product plan" id="plan"><summary><img class="product-logo" src="logos/plan.png" alt="" width="48" height="48" decoding="async"><span><small>Plan</small><strong>Plan Notepad</strong><span class="product-description">Turn milestones into a schedule with owners and dependencies.</span></span></summary><div class="product-extra">Review phases and deliverables in a local Gantt editor. Adjust dates and assignments, and see which tasks are ready and record progress.</div></details>
+        <details class="product vibe" id="vibe"><summary><img class="product-logo" src="logos/vibe.png" alt="" width="48" height="48" decoding="async"><span><small>Prototype</small><strong>Vibe Notepad</strong><span class="product-description">Describe, preview and refine a prototype before handing it off.</span></span></summary><div class="product-extra">Work with live previews, mock APIs and version history. Request a run directly in Test Notepad and check the result without leaving Vibe.</div></details>
+        <details class="product test" id="test"><summary><img class="product-logo" src="logos/test.png" alt="" width="48" height="48" decoding="async"><span><small>Verify</small><strong>Test Notepad</strong><span class="product-description">Discover and run tests across frameworks from one workbench.</span></span></summary><div class="product-extra">Review a requested run, inspect individual test results, and share them with Spec Notepad’s coverage view.</div></details>
+        <details class="product command" id="command"><summary><img class="product-logo" src="logos/command.png" alt="" width="48" height="48" decoding="async"><span><small>Standalone command library</small><strong>Command Notepad</strong><span class="product-description">Save, find and copy commands from a local desktop library.</span></span></summary><div class="product-extra">Organise commands into collections, browse built-in command packs and search copy history. Fill in parameters to preview and copy a command with your values.</div></details>
+        <details class="product sql" id="sql"><summary><img class="product-logo" src="logos/sql.png" alt="" width="48" height="48" decoding="async"><span><small>Query data</small><strong>SQL Notepad</strong><span class="product-description">Write and run SQL queries in a Windows desktop scratchpad.</span></span></summary><div class="product-extra">The desktop app supports SQL Server, Azure SQL Database, MySQL, PostgreSQL and SQLite. You can share a SQLite file for read-only checks.</div></details>
+      </div>
+      <h3 class="support-title">Tools for specialised work</h3>
+      <dl class="support-grid">
+        <div><dt class="app-name"><img class="app-logo" src="logos/rpa.png" alt="" width="32" height="32" decoding="async"><span>RPA Notepad</span></dt><dd>Use Spec requirements to prepare a supervised desktop replay.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/agents.png" alt="" width="32" height="32" decoding="async"><span>Agents Notepad</span></dt><dd>Configure, run and evaluate agents that can use the hub.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/prompts.png" alt="" width="32" height="32" decoding="async"><span>Prompts Notepad</span></dt><dd>Build a local prompt library and share saved prompts with an agent.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/rag.png" alt="" width="32" height="32" decoding="async"><span>RAG Notepad</span></dt><dd>Give agents evidence from a local document index.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section workflow" id="workflow" aria-labelledby="workflow-title">
+    <div>
+      <p class="eyebrow"><span></span> The workflow</p>
+      <h2 id="workflow-title">From spec to<br>passing tests.</h2>
+      <p class="section-copy">Keep the same requirement IDs in the spec, plan, tests and commits.</p>
+      <aside class="drift"><h3>Verified end to end</h3><p>In a sample project, a failing test kept the next task blocked. A rerun from Vibe passed, Spec showed the requirement as passing, and completing the task in Plan unlocked its successor.</p></aside>
+    </div>
+    <ol class="steps">
+      <li><h3>Write and sign off the spec</h3><p>Capture numbered requirements, acceptance criteria and milestones in Spec Notepad. Use <strong>Review</strong> to dry-run and sign off the spec.</p></li>
+      <li><h3>Send the milestones to Plan</h3><p>In Spec, choose <strong>Hand off → Draft build plan → Send to Plan Notepad</strong>. Review and import the draft in Plan. Each deliverable becomes a task that keeps its link to the original requirements.</p></li>
+      <li><h3>Build the next ready task</h3><p>Pick a task whose dependencies are complete and use its linked requirements to guide the work. Use Vibe Notepad when you want to try an idea as a prototype.</p></li>
+      <li><h3>Run the tests</h3><p>Run the project’s tests in Test Notepad. From a prototype in Vibe, choose <strong>Tools → Run in Test Notepad</strong>. Review the results, fix any failures and rerun.</p></li>
+      <li><h3>Check coverage and move on</h3><p>In Spec, choose <strong>Review → Test coverage → Refresh from Test Notepad</strong> to see which requirements pass. Mark the task complete in Plan to unlock work that depends on it.</p></li>
+    </ol>
+  </section>
+
+  <section class="catalogue section" id="integrations" aria-labelledby="integrations-title">
+    <div class="wrap">
+      <p class="eyebrow"><span></span> App connections</p>
+      <div class="section-intro"><h2 id="integrations-title">What’s working.</h2><p>These nine Notepads can share work on the same PC. Here’s what each app brings to the toolkit.</p></div>
+      <dl class="integration-grid">
+        <div><dt class="app-name"><img class="app-logo" src="logos/spec.png" alt="" width="32" height="32" decoding="async"><span>Spec Notepad</span></dt><dd>Share the requirements from a saved spec and see which ones pass when Test Notepad reports results.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/plan.png" alt="" width="32" height="32" decoding="async"><span>Plan Notepad</span></dt><dd>Turn a draft from Spec into a schedule, find ready work and track progress.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/test.png" alt="" width="32" height="32" decoding="async"><span>Test Notepad</span></dt><dd>Run project tests and share the results with Spec so you can see which requirements are covered.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/vibe.png" alt="" width="32" height="32" decoding="async"><span>Vibe Notepad</span></dt><dd>Send a prototype to Test Notepad for a test run and check the outcome from Vibe.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/agents.png" alt="" width="32" height="32" decoding="async"><span>Agents Notepad</span></dt><dd>Find saved agents in your project and give them access to connected Notepads.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/sql.png" alt="" width="32" height="32" decoding="async"><span>SQL Notepad</span></dt><dd>Check data in a shared SQLite database without changing it.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/rpa.png" alt="" width="32" height="32" decoding="async"><span>RPA Notepad</span></dt><dd>Pair a saved desktop workflow with a Spec requirement, then review and approve the replay.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/prompts.png" alt="" width="32" height="32" decoding="async"><span>Prompts Notepad</span></dt><dd>Share saved prompts from your local library.</dd></div>
+        <div><dt class="app-name"><img class="app-logo" src="logos/rag.png" alt="" width="32" height="32" decoding="async"><span>RAG Notepad</span></dt><dd>Find relevant passages in your indexed project documents.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">≡</span>DevNotepads<span class="brand-dot">.</span></a><a href="#top">Back to top</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>
