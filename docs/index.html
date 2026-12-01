@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f8f7f2">
   <title>DevNotepads — The developer toolkit that works together</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="site.js?v=mcp-diagram"></script><link rel="stylesheet" href="styles.css?v=workflow-logos">
+  <script src="site.js?v=mcp-diagram"></script><link rel="stylesheet" href="styles.css?v=mcp-workflow">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -178,9 +178,16 @@
         </div>
         <svg class="mcp-connection-svg" viewBox="0 0 500 370" role="img" aria-labelledby="mcp-svg-title mcp-svg-desc">
           <title id="mcp-svg-title">Nine Notepads connect through the local MCP hub</title>
-          <desc id="mcp-svg-desc">Vibe, Spec, RPA, Agents, Test, Plan, RAG, SQL and Prompts can connect when running and enabled. The animated example shows Vibe sending a test request through the hub to Test and Test returning an outcome through the hub to Vibe.</desc>
+          <desc id="mcp-svg-desc">Vibe, Spec, RPA, Agents, Test, Plan, RAG, SQL and Prompts can connect when running and enabled. The animated workflow starts with Spec sending milestones to Plan. Use the next ready task from Plan to guide work in Vibe. Vibe then requests a test run through the hub in Test.</desc>
           <path class="mcp-wires" d="M148 58 H166 V190 H177 M148 124 H166 V190 H177 M148 190 H166 V190 H177 M148 256 H166 V190 H177 M352 58 H334 V190 H323 M352 124 H334 V190 H323 M352 190 H334 V190 H323 M352 256 H334 V190 H323 M352 322 H334 V190 H323"/>
-          <path class="mcp-example-wire" d="M148 58 H166 V190 H334 V58 H352"/>
+          <defs>
+            <marker id="mcp-flow-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+              <path class="mcp-flow-tip" d="M0 0 L8 4 L0 8 Z"/>
+            </marker>
+          </defs>
+          <path class="mcp-example-wire" d="M148 124 H352" marker-end="url(#mcp-flow-tip)"/>
+          <path class="mcp-example-wire mcp-workflow-handoff" d="M352 108 C275 108 232 74 148 74" marker-end="url(#mcp-flow-tip)"/>
+          <path class="mcp-example-wire" d="M148 58 H166 V190 H334 V58 H352" marker-end="url(#mcp-flow-tip)"/>
           <g><rect class="mcp-node" x="18" y="35" width="130" height="46" rx="10"/><image href="logos/vibe.png" x="28" y="45" width="26" height="26"/><text x="62" y="58" dominant-baseline="central">Vibe</text></g>
           <g><rect class="mcp-node" x="18" y="101" width="130" height="46" rx="10"/><image href="logos/spec.png" x="28" y="111" width="26" height="26"/><text x="62" y="124" dominant-baseline="central">Spec</text></g>
           <g><rect class="mcp-node" x="18" y="167" width="130" height="46" rx="10"/><image href="logos/rpa.png" x="28" y="177" width="26" height="26"/><text x="62" y="190" dominant-baseline="central">RPA</text></g>
@@ -194,19 +201,24 @@
           <text class="mcp-hub-label" x="250" y="183" text-anchor="middle">Local MCP hub</text>
           <text class="mcp-hub-note" x="250" y="208" text-anchor="middle">On your PC</text>
           <g class="mcp-packets">
-            <circle class="mcp-request" r="6" opacity="0">
-              <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.39;.4;1" dur="7s" repeatCount="indefinite"/>
-              <animateMotion path="M148 58 H166 V190 H334 V58 H352" dur="7s" keyPoints="0;0;1;1" keyTimes="0;.04;.39;1" calcMode="linear" repeatCount="indefinite"/>
+            <circle class="mcp-packet" r="6" opacity="0">
+              <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.04;.28;1" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+              <animateMotion path="M148 124 H352" dur="9s" keyPoints="0;0;1;1" keyTimes="0;.04;.28;1" calcMode="linear" repeatCount="indefinite"/>
             </circle>
-            <circle class="mcp-result" r="6" opacity="0">
-              <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.47;.48;.87;.88;1" dur="7s" repeatCount="indefinite"/>
-              <animateMotion path="M352 58 H334 V190 H166 V58 H148" dur="7s" keyPoints="0;0;1;1" keyTimes="0;.48;.87;1" calcMode="linear" repeatCount="indefinite"/>
+            <circle class="mcp-packet" r="6" opacity="0">
+              <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.34;.58;1" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+              <animateMotion path="M352 108 C275 108 232 74 148 74" dur="9s" keyPoints="0;0;1;1" keyTimes="0;.34;.58;1" calcMode="linear" repeatCount="indefinite"/>
+            </circle>
+            <circle class="mcp-packet" r="6" opacity="0">
+              <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.64;.92;1" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+              <animateMotion path="M148 58 H166 V190 H334 V58 H352" dur="9s" keyPoints="0;0;1;1" keyTimes="0;.64;.92;1" calcMode="linear" repeatCount="indefinite"/>
             </circle>
           </g>
         </svg>
         <figcaption class="mcp-exchange-caption">
-          <span><i class="mcp-request" aria-hidden="true"></i> Vibe requests a run from Test</span>
-          <span><i class="mcp-result" aria-hidden="true"></i> Test sends the outcome back to Vibe</span>
+          <span><strong>Spec → Plan</strong> Send milestones</span>
+          <span><strong>Plan → Vibe</strong> Use the next ready task</span>
+          <span><strong>Vibe → Test</strong> Request a test run through MCP</span>
         </figcaption>
       </figure>
       <div class="connection-modes"><div><h3>Use one on its own</h3><p>Install the app that solves your immediate problem. You do not need the rest of the collection to use it.</p></div><div><h3>Open more. Connect automatically.</h3><p>With multiple participating apps installed and running, the local MCP hub discovers them automatically. The apps and connected agents can then use the tools you allow.</p></div><div><h3>You control what is shared</h3><p>Enable the relevant sharing settings and permissions in each app. Discovery is automatic; access to content and approval to run work remain under your control.</p></div></div><p class="integration-note">Nine apps participate in the MCP hub. Command Notepad is currently a standalone command library. An external MCP client needs to be configured to use the local hub.</p>
