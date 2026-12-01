@@ -145,7 +145,7 @@ article[id] { scroll-margin-top: 1.5rem; }
 .availability { color: var(--muted); font-size: .9rem; margin: 1rem 0 1.5rem; }
 .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .app-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; display: flex; flex-direction: column; }
-.screenshot-link { display: block; position: relative; background: var(--frame); padding: 1rem; border-bottom: 1px solid var(--line); }
+.screenshot-link { display: block; position: relative; background: var(--frame); padding: 1rem; border-top: 1px solid var(--line); }
 .screenshot-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
 .screenshot-link span { position: absolute; right: 1rem; bottom: 1rem; padding: .35rem .6rem; border-radius: .3rem; background: var(--forest); color: white; font-size: .875rem; }
 .screenshot-link:hover { background: var(--frame-hover); }
@@ -156,14 +156,17 @@ article[id] { scroll-margin-top: 1.5rem; }
 .card-body > p:not(.stage) { color: var(--muted); }
 .connection { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; font-size: .95rem; }
 .connection strong { display: block; color: var(--ink); margin-bottom: .3rem; }
-.card-links { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; padding-top: 1.3rem; margin-top: auto; }
-.card-links a { font-weight: 700; text-underline-offset: .25rem; min-height: 2rem; }
+.card-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.5rem; padding-top: 1.3rem; margin-top: auto; }
+.app-website { font-weight: 700; text-underline-offset: .25rem; overflow-wrap: anywhere; }
+.store-badge { display: inline-flex; }
+.store-badge img { display: block; max-width: 100%; height: auto; }
 .connection-modes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-block: 2rem; }
 .connection-modes > div { background: var(--forest); color: #fff; border-radius: .6rem; padding: 1.5rem; }
 .connection-modes h3 { color: var(--lime); margin-bottom: .7rem; font-size: 1.2rem; }
 .integration-note { margin-bottom: 1.5rem; color: var(--muted); max-width: 65rem; }
-.detail-screenshot { width: 100%; height: auto; margin-block: 2rem 3rem; border: 1px solid var(--line); border-radius: .6rem; }
-.detail-screenshot ~ .section-copy { margin-top: 1.5rem; max-width: 46rem; }
+.detail-screenshot-link { display: block; margin-block: 2rem 3rem; }
+.detail-screenshot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .6rem; }
+.detail-screenshot-link ~ .section-copy { margin-top: 1.5rem; max-width: 46rem; }
 @media (max-width: 60rem) { .phase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .connection-modes { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) { .app-grid { grid-template-columns: 1fr; } .card-body { padding: 1.2rem; } nav { flex-wrap: wrap; } }
 @media (max-width: 24rem) { .phase-grid { grid-template-columns: 1fr; } }
@@ -210,3 +213,30 @@ article[id] { scroll-margin-top: 1.5rem; }
   .app-lineup ul { width: calc(100% - .75rem); gap: .15rem; }
   .app-lineup a { font-size: .75rem; }
 }
+
+html:has(.screenshot-dialog[open]) { overflow: hidden; }
+.screenshot-dialog {
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.screenshot-dialog::backdrop { background: rgb(0 0 0 / 78%); }
+.screenshot-dialog-content { padding: .75rem; }
+.screenshot-dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+.screenshot-dialog h2 { font-size: 1.2rem; letter-spacing: normal; }
+.screenshot-dialog button {
+  padding: .4rem .75rem;
+  min-height: 2.5rem;
+  color: inherit;
+  background: var(--section);
+  border: 1px solid var(--edge);
+  border-radius: .4rem;
+  font: inherit;
+  cursor: pointer;
+}
+.screenshot-dialog img { display: block; max-width: 100%; max-height: calc(100dvh - 7rem); object-fit: contain; margin-inline: auto; }
+[data-screenshot][aria-haspopup="dialog"] { cursor: zoom-in; }
