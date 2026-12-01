@@ -116,3 +116,37 @@ footer { border-top: 1px solid var(--line); }
   .product-grid, .integration-grid { grid-template-columns: 1fr; }
   .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Workflow overview and screenshot catalogue. */
+article[id] { scroll-margin-top: 1.5rem; }
+.workflow-map { padding-top: 0; }
+.phase-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.phase-grid > div { border-top: 3px solid #78934e; padding: 1.1rem 0; }
+.phase-grid h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.phase-grid p { color: var(--muted); margin-bottom: 1rem; }
+.phase-grid a { display: inline-block; padding: .4rem .7rem; margin: 0 .25rem .4rem 0; background: #e8edde; border-radius: .35rem; font-weight: 650; text-decoration: none; }
+.phase-grid a:hover { background: var(--lime); }
+.availability { color: var(--muted); font-size: .9rem; margin: 1rem 0 1.5rem; }
+.app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.app-card { min-width: 0; background: #fbfaf7; border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; display: flex; flex-direction: column; }
+.screenshot-link { display: block; position: relative; background: #dfe5db; padding: 1rem; border-bottom: 1px solid var(--line); }
+.screenshot-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+.screenshot-link span { position: absolute; right: 1rem; bottom: 1rem; padding: .35rem .6rem; border-radius: .3rem; background: var(--forest); color: white; font-size: .875rem; }
+.screenshot-link:hover { background: #d3decc; }
+.card-body { padding: 1.5rem; display: flex; flex: 1; flex-direction: column; }
+.stage { font-size: .875rem; color: #365b41; font-weight: 700; }
+.card-body h3 { display: flex; align-items: center; gap: .65rem; font-size: 1.5rem; letter-spacing: -.04em; margin: .5rem 0 .75rem; }
+.card-body h3 img { object-fit: contain; }
+.card-body > p:not(.stage) { color: var(--muted); }
+.connection { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; font-size: .95rem; }
+.connection strong { display: block; color: var(--ink); margin-bottom: .3rem; }
+.card-links { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; padding-top: 1.3rem; margin-top: auto; }
+.card-links a { font-weight: 700; text-underline-offset: .25rem; min-height: 2rem; }
+.connection-modes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-block: 2rem; }
+.connection-modes > div { background: var(--forest); color: #fff; border-radius: .6rem; padding: 1.5rem; }
+.connection-modes h3 { color: var(--lime); margin-bottom: .7rem; font-size: 1.2rem; }
+.integration-note { margin-bottom: 1.5rem; color: var(--muted); max-width: 65rem; }
+.detail-screenshot { width: 100%; height: auto; margin-block: 2rem 3rem; border: 1px solid var(--line); border-radius: .6rem; }
+.detail-screenshot ~ .section-copy { margin-top: 1.5rem; max-width: 46rem; }
+@media (max-width: 60rem) { .phase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .connection-modes { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) { .app-grid { grid-template-columns: 1fr; } .card-body { padding: 1.2rem; } nav { flex-wrap: wrap; } }
+@media (max-width: 24rem) { .phase-grid { grid-template-columns: 1fr; } }

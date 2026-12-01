@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet the DevNotepads and see how they share work, from writing a spec and planning tasks to building prototypes and running tests.">
+  <meta name="description" content="Explore ten independent Windows apps for planning, building and testing software. See screenshots, find Microsoft Store links and connect participating apps automatically with MCP.">
   <meta name="theme-color" content="#f8f7f2">
   <title>DevNotepads — The developer toolkit that works together</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">≡</span>DevNotepads<span class="brand-dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="#products">Products</a><a href="#workflow">Workflow</a></nav>
+    <nav aria-label="Main navigation"><a href="#workflow-map">Find your tools</a><a href="#products">Apps</a><a href="#integrations">How they connect</a></nav>
   </div>
 </header>
 <main id="main">
@@ -22,7 +22,7 @@
     <div class="hero-copy">
       <p class="eyebrow"><span></span> The developer toolkit</p>
       <h1 id="hero-title">Independent tools.<br><em>Connected work.</em></h1>
-      <p class="lede">Use each Notepad on its own, or let them share work on your PC. Turn a spec into a plan, test a prototype, and see which requirements pass.</p>
+      <p class="lede">Ten focused Windows apps for planning, building and testing software. <strong>Install just the one you need.</strong> Open multiple MCP-enabled Notepads on the same PC and they discover each other automatically, ready to share work with your permissions.</p>
       <div class="actions"><a class="button primary" href="#products">Explore the Notepads</a><a class="button secondary" href="#workflow">See the workflow</a></div>
     </div>
     <figure class="hero-diagram">
@@ -41,27 +41,51 @@
     </figure>
   </section>
 
-  <section class="catalogue section" id="products" aria-labelledby="products-title">
-    <div class="wrap">
-      <p class="eyebrow"><span></span> Product directory</p>
-      <div class="section-intro"><h2 id="products-title">Meet the Notepads.</h2><p>Pick the tool for the job, or connect them as your workflow grows.</p></div>
-      <div class="product-grid">
-        <details class="product spec" id="spec"><summary><img class="product-logo" src="logos/spec.png" alt="" width="48" height="48" decoding="async"><span><small>Specify</small><strong>Spec Notepad</strong><span class="product-description">Write, dry-run and sign off your software spec in Markdown.</span></span></summary><div class="product-extra">Keep numbered requirements, acceptance criteria, journeys and milestones with your source. Generate <code>AGENTS.md</code> and <code>CLAUDE.md</code>, share individual requirements and check how closely the code follows the spec.</div></details>
-        <details class="product plan" id="plan"><summary><img class="product-logo" src="logos/plan.png" alt="" width="48" height="48" decoding="async"><span><small>Plan</small><strong>Plan Notepad</strong><span class="product-description">Turn milestones into a schedule with owners and dependencies.</span></span></summary><div class="product-extra">Review phases and deliverables in a local Gantt editor. Adjust dates and assignments, and see which tasks are ready and record progress.</div></details>
-        <details class="product vibe" id="vibe"><summary><img class="product-logo" src="logos/vibe.png" alt="" width="48" height="48" decoding="async"><span><small>Prototype</small><strong>Vibe Notepad</strong><span class="product-description">Describe, preview and refine a prototype before handing it off.</span></span></summary><div class="product-extra">Work with live previews, mock APIs and version history. Request a run directly in Test Notepad and check the result without leaving Vibe.</div></details>
-        <details class="product test" id="test"><summary><img class="product-logo" src="logos/test.png" alt="" width="48" height="48" decoding="async"><span><small>Verify</small><strong>Test Notepad</strong><span class="product-description">Discover and run tests across frameworks from one workbench.</span></span></summary><div class="product-extra">Review a requested run, inspect individual test results, and share them with Spec Notepad’s coverage view.</div></details>
-        <details class="product command" id="command"><summary><img class="product-logo" src="logos/command.png" alt="" width="48" height="48" decoding="async"><span><small>Standalone command library</small><strong>Command Notepad</strong><span class="product-description">Save, find and copy commands from a local desktop library.</span></span></summary><div class="product-extra">Organise commands into collections, browse built-in command packs and search copy history. Fill in parameters to preview and copy a command with your values.</div></details>
-        <details class="product sql" id="sql"><summary><img class="product-logo" src="logos/sql.png" alt="" width="48" height="48" decoding="async"><span><small>Query data</small><strong>SQL Notepad</strong><span class="product-description">Write and run SQL queries in a Windows desktop scratchpad.</span></span></summary><div class="product-extra">The desktop app supports SQL Server, Azure SQL Database, MySQL, PostgreSQL and SQLite. You can share a SQLite file for read-only checks.</div></details>
-      </div>
-      <h3 class="support-title">Tools for specialised work</h3>
-      <dl class="support-grid">
-        <div><dt class="app-name"><img class="app-logo" src="logos/rpa.png" alt="" width="32" height="32" decoding="async"><span>RPA Notepad</span></dt><dd>Use Spec requirements to prepare a supervised desktop replay.</dd></div>
-        <div><dt class="app-name"><img class="app-logo" src="logos/agents.png" alt="" width="32" height="32" decoding="async"><span>Agents Notepad</span></dt><dd>Configure, run and evaluate agents that can use the hub.</dd></div>
-        <div><dt class="app-name"><img class="app-logo" src="logos/prompts.png" alt="" width="32" height="32" decoding="async"><span>Prompts Notepad</span></dt><dd>Build a local prompt library and share saved prompts with an agent.</dd></div>
-        <div><dt class="app-name"><img class="app-logo" src="logos/rag.png" alt="" width="32" height="32" decoding="async"><span>RAG Notepad</span></dt><dd>Give agents evidence from a local document index.</dd></div>
-      </dl>
-    </div>
-  </section>
+  <section class="wrap section workflow-map" id="workflow-map" aria-labelledby="map-title"><p class="eyebrow">Find your starting point</p><div class="section-intro"><h2 id="map-title">A tool for each part<br>of the process.</h2><p>Start anywhere. Use one app for one job, or combine tools across your development workflow.</p></div><div class="phase-grid">
+<div><h3>Define & plan</h3><p>Decide what to build and what comes next.</p><a href="#spec">Spec</a><a href="#plan">Plan</a></div>
+<div><h3>Build & prototype</h3><p>Try ideas, run agents and reuse commands.</p><a href="#vibe">Vibe</a><a href="#agents">Agents</a><a href="#command">Command</a></div>
+<div><h3>Test & verify</h3><p>Run tests, check coverage and replay journeys.</p><a href="#test">Test</a><a href="#spec">Spec</a><a href="#rpa">RPA</a></div>
+<div><h3>Support the work</h3><p>Prepare prompts, retrieve context and query data.</p><a href="#prompts">Prompts</a><a href="#rag">RAG</a><a href="#sql">SQL</a></div></div></section>
+  <section class="catalogue section" id="products" aria-labelledby="products-title"><div class="wrap"><p class="eyebrow">The app collection</p><div class="section-intro"><h2 id="products-title">Pick your Notepads.</h2><p>Every app works independently. Explore the screenshots, visit each app’s page, or check its Microsoft Store listing.</p></div><p class="availability">Store links open the individual listings. Availability depends on publication and your region.</p><div class="app-grid"><article class="app-card" id="spec">
+      <a class="screenshot-link" href="screenshots/spec.webp" aria-label="View full screenshot of Spec Notepad"><img src="screenshots/spec.webp" alt="Spec Notepad desktop workspace" width="1500" height="916" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Specify & review</p><h3><img src="logos/spec.png" alt="" width="32" height="32">Spec Notepad</h3><p>Write requirements, acceptance criteria and milestones in a Markdown spec.</p><p class="connection"><strong>Connected with MCP</strong>Send milestones to Plan and bring test results back into your coverage view.</p>
+      <div class="card-links"><a href="https://specnotepad.com/">Explore Spec</a><a href="https://apps.microsoft.com/detail/9PKL8V9SQ8FH" aria-label="Spec Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="plan">
+      <a class="screenshot-link" href="screenshots/plan.webp" aria-label="View full screenshot of Plan Notepad"><img src="screenshots/plan.webp" alt="Plan Notepad desktop workspace" width="1439" height="854" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Plan & track</p><h3><img src="logos/plan.png" alt="" width="32" height="32">Plan Notepad</h3><p>Turn a specification into a schedule with owners, dependencies and ready-to-build tasks.</p><p class="connection"><strong>Connected with MCP</strong>Import milestones from Spec and keep tasks linked to their requirements.</p>
+      <div class="card-links"><a href="https://plannotepad.com/">Explore Plan</a><a href="https://apps.microsoft.com/detail/9PDKB18B7149" aria-label="Plan Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="vibe">
+      <a class="screenshot-link" href="screenshots/vibe.webp" aria-label="View full screenshot of Vibe Notepad"><img src="screenshots/vibe.webp" alt="Vibe Notepad desktop workspace" width="1369" height="874" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Build & prototype</p><h3><img src="logos/vibe.png" alt="" width="32" height="32">Vibe Notepad</h3><p>Describe an idea, preview a prototype and refine it before handing it off.</p><p class="connection"><strong>Connected with MCP</strong>Request a test run in Test Notepad and check the outcome from Vibe.</p>
+      <div class="card-links"><a href="vibe/">Explore Vibe</a><a href="https://apps.microsoft.com/detail/9PFVTGC47050" aria-label="Vibe Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="test">
+      <a class="screenshot-link" href="screenshots/test.webp" aria-label="View full screenshot of Test Notepad"><img src="screenshots/test.webp" alt="Test Notepad desktop workspace" width="1500" height="970" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Test & verify</p><h3><img src="logos/test.png" alt="" width="32" height="32">Test Notepad</h3><p>Discover and run project tests, then inspect the results in one workbench.</p><p class="connection"><strong>Connected with MCP</strong>Receive runs from Vibe and share results with Spec to check requirement coverage.</p>
+      <div class="card-links"><a href="test/">Explore Test</a><a href="https://apps.microsoft.com/detail/9NMCZJGQB4GH" aria-label="Test Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="agents">
+      <a class="screenshot-link" href="screenshots/agents.webp" aria-label="View full screenshot of Agents Notepad"><img src="screenshots/agents.webp" alt="Agents Notepad desktop workspace" width="1500" height="844" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Build & orchestrate</p><h3><img src="logos/agents.png" alt="" width="32" height="32">Agents Notepad</h3><p>Configure, run and evaluate agents for your development work.</p><p class="connection"><strong>Connected with MCP</strong>Give agents access to the tools exposed by other running Notepads through MCP.</p>
+      <div class="card-links"><a href="agents/">Explore Agents</a><a href="https://apps.microsoft.com/detail/9MT7RCJZWLQ0" aria-label="Agents Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="prompts">
+      <a class="screenshot-link" href="screenshots/prompts.webp" aria-label="View full screenshot of Prompts Notepad"><img src="screenshots/prompts.webp" alt="Prompts Notepad desktop workspace" width="1500" height="811" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Prepare & evaluate AI</p><h3><img src="logos/prompts.png" alt="" width="32" height="32">Prompts Notepad</h3><p>Organise reusable prompts, try them in a playground and evaluate their results.</p><p class="connection"><strong>Connected with MCP</strong>Share saved prompts with agents when local MCP sharing is enabled.</p>
+      <div class="card-links"><a href="prompts/">Explore Prompts</a><a href="https://apps.microsoft.com/detail/9P4GVM7W8MJX" aria-label="Prompts Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="rag">
+      <a class="screenshot-link" href="screenshots/rag.webp" aria-label="View full screenshot of RAG Notepad"><img src="screenshots/rag.webp" alt="RAG Notepad desktop workspace" width="1469" height="914" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Research & ground AI</p><h3><img src="logos/rag.png" alt="" width="32" height="32">RAG Notepad</h3><p>Index project documents and explore the evidence retrieved for a question.</p><p class="connection"><strong>Connected with MCP</strong>Let agents retrieve relevant passages from your local index when sharing is enabled.</p>
+      <div class="card-links"><a href="rag/">Explore RAG</a><a href="https://apps.microsoft.com/detail/9PCLSQ85DMXC" aria-label="RAG Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="sql">
+      <a class="screenshot-link" href="screenshots/sql.webp" aria-label="View full screenshot of SQL Notepad"><img src="screenshots/sql.webp" alt="SQL Notepad desktop workspace" width="1500" height="844" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Explore & check data</p><h3><img src="logos/sql.png" alt="" width="32" height="32">SQL Notepad</h3><p>Write and run queries against your databases in a desktop SQL workspace.</p><p class="connection"><strong>Connected with MCP</strong>Expose a selected SQLite file for read-only checks through the local hub.</p>
+      <div class="card-links"><a href="sql/">Explore SQL</a><a href="https://apps.microsoft.com/detail/9N40TCJ8G82J" aria-label="SQL Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="rpa">
+      <a class="screenshot-link" href="screenshots/rpa.webp" aria-label="View full screenshot of RPA Notepad"><img src="screenshots/rpa.webp" alt="RPA Notepad desktop workspace" width="1500" height="907" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Automate & replay</p><h3><img src="logos/rpa.png" alt="" width="32" height="32">RPA Notepad</h3><p>Capture, review and replay repeatable Windows desktop workflows.</p><p class="connection"><strong>Connected with MCP</strong>Prepare a replay using a Spec requirement; review and approve it in the app.</p>
+      <div class="card-links"><a href="rpa/">Explore RPA</a><a href="https://apps.microsoft.com/detail/9PPSVK5WPG1G" aria-label="RPA Notepad on Microsoft Store">Microsoft Store</a></div></div></article>
+<article class="app-card" id="command">
+      <a class="screenshot-link" href="screenshots/command.webp" aria-label="View full screenshot of Command Notepad"><img src="screenshots/command.webp" alt="Command Notepad desktop workspace" width="1360" height="810" loading="lazy" decoding="async"><span>View screenshot</span></a>
+      <div class="card-body"><p class="stage">Build & everyday operations</p><h3><img src="logos/command.png" alt="" width="32" height="32">Command Notepad</h3><p>Save, find and copy reusable commands, with parameters for the job at hand.</p><p class="connection"><strong>Standalone tool</strong>A standalone command library to use throughout your workflow. No MCP hub connection currently.</p>
+      <div class="card-links"><a href="https://commandnotepad.com/">Explore Command</a><a href="https://apps.microsoft.com/detail/9NX058D06N8S" aria-label="Command Notepad on Microsoft Store">Microsoft Store</a></div></div></article></div></div></section>
 
   <section class="wrap section workflow" id="workflow" aria-labelledby="workflow-title">
     <div>
@@ -82,7 +106,8 @@
   <section class="catalogue section" id="integrations" aria-labelledby="integrations-title">
     <div class="wrap">
       <p class="eyebrow"><span></span> App connections</p>
-      <div class="section-intro"><h2 id="integrations-title">What’s working.</h2><p>These nine Notepads can share work on the same PC. Here’s what each app brings to the toolkit.</p></div>
+      <div class="section-intro"><h2 id="integrations-title">One app is enough.<br>More can work together.</h2><p>MCP (Model Context Protocol) lets participating apps expose tools and share work through a local hub on your PC.</p></div>
+      <div class="connection-modes"><div><h3>Use one on its own</h3><p>Install the app that solves your immediate problem. You do not need the rest of the collection to use it.</p></div><div><h3>Open more. Connect automatically.</h3><p>With multiple participating apps installed and running, the local MCP hub discovers them automatically. The apps and connected agents can then use the tools you allow.</p></div><div><h3>You control what is shared</h3><p>Enable the relevant sharing settings and permissions in each app. Discovery is automatic; access to content and approval to run work remain under your control.</p></div></div><p class="integration-note">Nine apps participate in the MCP hub. Command Notepad is currently a standalone command library. An external MCP client needs to be configured to use the local hub.</p>
       <dl class="integration-grid">
         <div><dt class="app-name"><img class="app-logo" src="logos/spec.png" alt="" width="32" height="32" decoding="async"><span>Spec Notepad</span></dt><dd>Share the requirements from a saved spec and see which ones pass when Test Notepad reports results.</dd></div>
         <div><dt class="app-name"><img class="app-logo" src="logos/plan.png" alt="" width="32" height="32" decoding="async"><span>Plan Notepad</span></dt><dd>Turn a draft from Spec into a schedule, find ready work and track progress.</dd></div>
@@ -98,6 +123,6 @@
   </section>
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">≡</span>DevNotepads<span class="brand-dot">.</span></a><a href="#top">Back to top</a></div></footer>
-<script src="site.js" defer></script>
+
 </body>
 </html>
