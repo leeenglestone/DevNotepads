@@ -247,13 +247,9 @@ html:has(.screenshot-dialog[open]) { overflow: hidden; }
 .mcp-exchange-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
 .mcp-exchange-header h3 { font-size: 1.2rem; }
 .mcp-motion-toggle { font: inherit; color: inherit; background: var(--section); border: 1px solid var(--edge); border-radius: .4rem; padding: .4rem .7rem; cursor: pointer; }
-.mcp-connection-svg { display: block; width: min(100%, 40rem); height: auto; margin-inline: auto; font: 650 18px "Segoe UI", sans-serif; fill: var(--ink); }
+.mcp-connection-svg { display: block; width: min(100%, 40rem); height: auto; margin-inline: auto; font: 650 23px "Segoe UI", sans-serif; fill: var(--ink); }
 .mcp-node { fill: var(--surface); stroke: var(--edge); }
-.mcp-wires, .mcp-example-wire { fill: none; stroke: var(--edge); stroke-width: 1.5; }
-.mcp-example-wire { stroke: var(--accent); stroke-width: 3; }
-.mcp-hub-node { fill: var(--forest); }
-.mcp-hub-label { fill: #fff; }
-.mcp-hub-note { fill: #c7dccd; font-size: 14px; }
+.mcp-example-wire { fill: none; stroke: var(--accent); stroke-width: 3; }
 .mcp-packets circle { stroke: var(--surface); stroke-width: 2; }
 .mcp-workflow-handoff { stroke-dasharray: 5 5; }
 .mcp-flow-tip { fill: var(--accent); }
