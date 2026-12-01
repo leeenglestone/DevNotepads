@@ -114,6 +114,8 @@ dd { color: var(--muted); margin-top: .3rem; }
 .steps li:first-child { padding-top: 0; }
 .steps li:last-child { border-bottom: 0; padding-bottom: 0; }
 .steps li::marker { color: var(--marker); font: 700 1rem Consolas, monospace; }
+.workflow-step-title { display: flex; align-items: center; gap: .65rem; }
+.workflow-step-logos { display: inline-flex; gap: .3rem; flex: none; }
 .integration-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .integration-grid > div { border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); padding: 1.1rem; }
 .integration-grid dt { font-size: 1.12rem; }
