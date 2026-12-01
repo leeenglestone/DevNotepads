@@ -86,3 +86,24 @@
     applyTheme();
   });
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const diagram = document.querySelector('.mcp-connection-svg');
+  const toggle = document.querySelector('.mcp-motion-toggle');
+  if (!diagram || !toggle || typeof diagram.pauseAnimations !== 'function') return;
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  function setMotion() {
+    if (motion.matches || paused) diagram.pauseAnimations();
+    else diagram.unpauseAnimations();
+    toggle.hidden = motion.matches;
+    toggle.textContent = paused ? 'Resume animation' : 'Pause animation';
+  }
+  motion.addEventListener('change', setMotion);
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    setMotion();
+  });
+  setMotion();
+});
