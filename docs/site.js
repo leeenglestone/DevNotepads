@@ -5,6 +5,7 @@
   let themeToggle;
   let screenshotDialog;
   let screenshotTrigger;
+  let screenshotZoom;
   try {
     const saved = localStorage.getItem(key);
     if (saved === 'light' || saved === 'dark') preference = saved;
@@ -21,7 +22,10 @@
       source.media = theme === 'dark' ? 'all' : 'not all';
       const link = source.closest('[data-screenshot]');
       if (link) {
-        link.href = theme === 'dark' ? source.srcset : source.nextElementSibling.getAttribute('src');
+        const preview = source.nextElementSibling;
+        link.href = theme === 'dark'
+          ? source.dataset.fullSrc || source.srcset
+          : preview.dataset.fullSrc || preview.getAttribute('src');
       }
     }
     if (screenshotDialog?.open) updateScreenshot();
@@ -31,6 +35,13 @@
     const image = screenshotDialog.querySelector('img');
     image.alt = screenshotTrigger.querySelector('img').alt;
     image.src = screenshotTrigger.href;
+  }
+
+  function setScreenshotZoom(zoomed) {
+    const viewport = screenshotDialog.querySelector('.screenshot-dialog-viewport');
+    viewport.classList.toggle('actual-size', zoomed);
+    viewport.scrollTo(0, 0);
+    screenshotZoom.textContent = zoomed ? 'Fit to window' : 'Actual size';
   }
 
   function setupScreenshots() {
@@ -44,11 +55,18 @@
       <div class="screenshot-dialog-content">
         <div class="screenshot-dialog-bar">
           <h2 id="screenshot-title">App screenshot</h2>
-          <form method="dialog"><button type="submit" autofocus>Close</button></form>
+          <div class="screenshot-dialog-actions">
+            <button type="button" class="screenshot-zoom">Actual size</button>
+            <form method="dialog"><button type="submit" autofocus>Close</button></form>
+          </div>
         </div>
-        <img alt="">
+        <div class="screenshot-dialog-viewport" tabindex="0" role="region" aria-label="Screenshot image"><img alt=""></div>
       </div>`;
     document.body.append(screenshotDialog);
+    screenshotZoom = screenshotDialog.querySelector('.screenshot-zoom');
+    screenshotZoom.addEventListener('click', () => {
+      setScreenshotZoom(!screenshotDialog.querySelector('.actual-size'));
+    });
     screenshotDialog.addEventListener('click', event => {
       if (event.target === screenshotDialog) screenshotDialog.close();
     });
@@ -61,6 +79,7 @@
       link.addEventListener('click', event => {
         event.preventDefault();
         screenshotTrigger = link;
+        setScreenshotZoom(false);
         updateScreenshot();
         screenshotDialog.showModal();
       });
