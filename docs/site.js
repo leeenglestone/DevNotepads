@@ -34,6 +34,15 @@
     const image = screenshotDialog.querySelector('img');
     image.alt = screenshotTrigger.querySelector('img').alt;
     image.src = screenshotTrigger.href;
+    fitScreenshotToDisplay();
+  }
+
+  function fitScreenshotToDisplay() {
+    const image = screenshotDialog.querySelector('img');
+    if (!image.complete || !image.naturalWidth) return;
+    // Keep each image pixel at or below one display pixel, including on HiDPI screens.
+    const scale = Math.max(1, window.devicePixelRatio);
+    image.style.setProperty('--screenshot-max-width', `${Math.floor(image.naturalWidth / scale)}px`);
   }
 
   function setupScreenshots() {
@@ -52,6 +61,10 @@
         <img alt="">
       </div>`;
     document.body.append(screenshotDialog);
+    screenshotDialog.querySelector('img').addEventListener('load', fitScreenshotToDisplay);
+    window.addEventListener('resize', () => {
+      if (screenshotDialog.open) fitScreenshotToDisplay();
+    });
     screenshotDialog.addEventListener('click', event => {
       if (event.target === screenshotDialog) screenshotDialog.close();
     });

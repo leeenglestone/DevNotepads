@@ -234,7 +234,7 @@ html:has(.screenshot-dialog[open]) { overflow: hidden; }
   font: inherit;
   cursor: pointer;
 }
-.screenshot-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 7rem); object-fit: contain; margin-inline: auto; }
+.screenshot-dialog img { display: block; width: auto; height: auto; max-width: min(100%, var(--screenshot-max-width, 100%)); max-height: calc(100dvh - 7rem); object-fit: contain; margin-inline: auto; }
 [data-screenshot][aria-haspopup="dialog"] { cursor: zoom-in; }
 
 .mcp-exchange { max-width: 51rem; margin: 0 auto 2rem; background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; padding: clamp(.75rem, 3vw, 1.5rem); }
