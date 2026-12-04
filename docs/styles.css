@@ -180,7 +180,7 @@ article[id] { scroll-margin-top: 1.5rem; }
 
 .app-lineup {
   background: var(--section);
-  border-bottom: 1px solid var(--line);
+  border-block: 1px solid var(--line);
 }
 .app-lineup ul {
   display: grid;
@@ -206,7 +206,6 @@ article[id] { scroll-margin-top: 1.5rem; }
   border-color: var(--line);
 }
 .app-lineup img { object-fit: contain; }
-.app-lineup + .hero { padding-top: clamp(2.75rem, 6vw, 5.5rem); }
 @media (max-width: 48rem) {
   .app-lineup ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .app-lineup img { width: 28px; height: 28px; }
