@@ -1,0 +1,8 @@
+/output/
+/.playwright-cli/
+/__pycache__/
+/IDEAS.md
+/notepad-status.html
+/notepad-status.json
+/notepad-analytics.html
+/partner-center-snapshot.json
