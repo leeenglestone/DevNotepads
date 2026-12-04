@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#f8f7f2">
   <title>DevNotepads — The developer toolkit that works together</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="site.js?v=mcp-diagram"></script><link rel="stylesheet" href="styles.css?v=app-lineup">
+  <script src="site.js?v=theme-toggle"></script><link rel="stylesheet" href="styles.css?v=layout-theme">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">≡</span>DevNotepads<span class="brand-dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="#workflow-map">Find your tools</a><a href="#products">Apps</a><a href="#integrations">How they connect</a><label class="theme-picker" hidden>Theme <select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav>
+    <nav aria-label="Main navigation"><a href="#workflow-map">Find your tools</a><a href="#products">Apps</a><a href="#integrations">How they connect</a><button type="button" class="theme-picker" role="switch" aria-checked="false" hidden>Dark mode<span class="theme-track" aria-hidden="true"></span></button></nav>
   </div>
 </header>
 <main id="main">
@@ -64,7 +64,7 @@
   <section class="catalogue section" id="products" aria-labelledby="products-title"><div class="wrap"><p class="eyebrow">The app collection</p><div class="section-intro"><h2 id="products-title">Pick your Notepads.</h2><p>Every app works independently. Explore the screenshots, visit each app’s page, or check its Microsoft Store listing.</p></div><p class="availability">Store links open the individual listings. Availability depends on publication and your region.</p><div class="app-grid"><article class="app-card" id="spec">
       <div class="card-body"><p class="stage">Specify & review</p><h3><img src="logos/spec.png" alt="" width="32" height="32">Spec Notepad</h3><p>Write requirements, acceptance criteria and milestones in a Markdown spec.</p><p class="connection"><strong>Connected with MCP</strong>Send milestones to Plan and bring test results back into your coverage view.</p>
       <div class="card-links">
-        <a class="app-website" href="https://specnotepad.com/">specnotepad.com</a>
+        <a class="app-website" href="https://specnotepad.com/">SpecNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9PKL8V9SQ8FH" aria-label="Spec Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -73,7 +73,7 @@
 <article class="app-card" id="plan">
       <div class="card-body"><p class="stage">Plan & track</p><h3><img src="logos/plan.png" alt="" width="32" height="32">Plan Notepad</h3><p>Turn a specification into a schedule with owners, dependencies and ready-to-build tasks.</p><p class="connection"><strong>Connected with MCP</strong>Import milestones from Spec and keep tasks linked to their requirements.</p>
       <div class="card-links">
-        <a class="app-website" href="https://plannotepad.com/">plannotepad.com</a>
+        <a class="app-website" href="https://plannotepad.com/">PlanNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9PDKB18B7149" aria-label="Plan Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -82,7 +82,7 @@
 <article class="app-card" id="vibe">
       <div class="card-body"><p class="stage">Build & prototype</p><h3><img src="logos/vibe.png" alt="" width="32" height="32">Vibe Notepad</h3><p>Describe an idea, preview a prototype and refine it before handing it off.</p><p class="connection"><strong>Connected with MCP</strong>Request a test run in Test Notepad and check the outcome from Vibe.</p>
       <div class="card-links">
-        <a class="app-website" href="https://vibenotepad.com/">vibenotepad.com</a>
+        <a class="app-website" href="https://vibenotepad.com/">VibeNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9PFVTGC47050" aria-label="Vibe Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -91,7 +91,7 @@
 <article class="app-card" id="test">
       <div class="card-body"><p class="stage">Test & verify</p><h3><img src="logos/test.png" alt="" width="32" height="32">Test Notepad</h3><p>Discover and run project tests, then inspect the results in one workbench.</p><p class="connection"><strong>Connected with MCP</strong>Receive runs from Vibe and share results with Spec to check requirement coverage.</p>
       <div class="card-links">
-        <a class="app-website" href="https://testnotepad.com/">testnotepad.com</a>
+        <a class="app-website" href="https://testnotepad.com/">TestNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9NMCZJGQB4GH" aria-label="Test Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -100,7 +100,7 @@
 <article class="app-card" id="agents">
       <div class="card-body"><p class="stage">Build & orchestrate</p><h3><img src="logos/agents.png" alt="" width="32" height="32">Agents Notepad</h3><p>Configure, run and evaluate agents for your development work.</p><p class="connection"><strong>Connected with MCP</strong>Give agents access to the tools exposed by other running Notepads through MCP.</p>
       <div class="card-links">
-        <a class="app-website" href="https://agentsnotepad.com/">agentsnotepad.com</a>
+        <a class="app-website" href="https://agentsnotepad.com/">AgentsNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9MT7RCJZWLQ0" aria-label="Agents Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -109,7 +109,7 @@
 <article class="app-card" id="prompts">
       <div class="card-body"><p class="stage">Prepare & evaluate AI</p><h3><img src="logos/prompts.png" alt="" width="32" height="32">Prompts Notepad</h3><p>Organise reusable prompts, try them in a playground and evaluate their results.</p><p class="connection"><strong>Connected with MCP</strong>Share saved prompts with agents when local MCP sharing is enabled.</p>
       <div class="card-links">
-        <a class="app-website" href="https://promptsnotepad.com/">promptsnotepad.com</a>
+        <a class="app-website" href="https://promptsnotepad.com/">PromptsNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9P4GVM7W8MJX" aria-label="Prompts Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -118,7 +118,7 @@
 <article class="app-card" id="rag">
       <div class="card-body"><p class="stage">Research & ground AI</p><h3><img src="logos/rag.png" alt="" width="32" height="32">RAG Notepad</h3><p>Index project documents and explore the evidence retrieved for a question.</p><p class="connection"><strong>Connected with MCP</strong>Let agents retrieve relevant passages from your local index when sharing is enabled.</p>
       <div class="card-links">
-        <a class="app-website" href="https://ragnotepad.com/">ragnotepad.com</a>
+        <a class="app-website" href="https://ragnotepad.com/">RAGNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9PCLSQ85DMXC" aria-label="RAG Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -127,7 +127,7 @@
 <article class="app-card" id="sql">
       <div class="card-body"><p class="stage">Explore & check data</p><h3><img src="logos/sql.png" alt="" width="32" height="32">SQL Notepad</h3><p>Write and run queries against your databases in a desktop SQL workspace.</p><p class="connection"><strong>Connected with MCP</strong>Expose a selected SQLite file for read-only checks through the local hub.</p>
       <div class="card-links">
-        <a class="app-website" href="https://sqlnotepad.com/">sqlnotepad.com</a>
+        <a class="app-website" href="https://sqlnotepad.com/">SQLNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9N40TCJ8G82J" aria-label="SQL Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -136,7 +136,7 @@
 <article class="app-card" id="rpa">
       <div class="card-body"><p class="stage">Automate & replay</p><h3><img src="logos/rpa.png" alt="" width="32" height="32">RPA Notepad</h3><p>Capture, review and replay repeatable Windows desktop workflows.</p><p class="connection"><strong>Connected with MCP</strong>Prepare a replay using a Spec requirement; review and approve it in the app.</p>
       <div class="card-links">
-        <a class="app-website" href="https://rpanotepad.com/">rpanotepad.com</a>
+        <a class="app-website" href="https://rpanotepad.com/">RPANotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9PPSVK5WPG1G" aria-label="RPA Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>
@@ -145,7 +145,7 @@
 <article class="app-card" id="command">
       <div class="card-body"><p class="stage">Build & everyday operations</p><h3><img src="logos/command.png" alt="" width="32" height="32">Command Notepad</h3><p>Save, find and copy reusable commands, with parameters for the job at hand.</p><p class="connection"><strong>Standalone tool</strong>A standalone command library to use throughout your workflow. No MCP hub connection currently.</p>
       <div class="card-links">
-        <a class="app-website" href="https://commandnotepad.com/">commandnotepad.com</a>
+        <a class="app-website" href="https://commandnotepad.com/">CommandNotepad.com</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9NX058D06N8S" aria-label="Command Notepad on Microsoft Store"><img src="logos/microsoft-store.svg" alt="Get it from Microsoft Store" width="161" height="44" loading="lazy"></a>
       </div>
     </div>

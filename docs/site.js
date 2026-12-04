@@ -1,7 +1,8 @@
 (() => {
   const key = 'devnotepads-theme';
   const system = window.matchMedia('(prefers-color-scheme: dark)');
-  let preference = 'system';
+  let preference;
+  let themeToggle;
   let screenshotDialog;
   let screenshotTrigger;
   try {
@@ -12,8 +13,9 @@
   }
 
   function applyTheme() {
-    const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    const theme = preference ?? (system.matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
+    themeToggle?.setAttribute('aria-checked', String(theme === 'dark'));
 
     for (const source of document.querySelectorAll('picture > source[media]')) {
       source.media = theme === 'dark' ? 'all' : 'not all';
@@ -68,20 +70,13 @@
   applyTheme();
   system.addEventListener('change', applyTheme);
   document.addEventListener('DOMContentLoaded', () => {
-    const picker = document.querySelector('.theme-picker');
-    const select = picker.querySelector('select');
-    select.value = preference;
-    select.addEventListener('change', () => {
-      preference = select.value;
-      try {
-        if (preference === 'system') localStorage.removeItem(key);
-        else localStorage.setItem(key, preference);
-      } catch {
-        // Keep the selection for the current page.
-      }
+    themeToggle = document.querySelector('.theme-picker');
+    themeToggle.addEventListener('click', () => {
+      preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, preference); } catch {}
       applyTheme();
     });
-    picker.hidden = false;
+    themeToggle.hidden = false;
     setupScreenshots();
     applyTheme();
   });

@@ -47,7 +47,7 @@ section[id], details[id], main { scroll-margin-top: 1rem; }
 nav { display: flex; align-items: center; gap: clamp(.8rem, 4vw, 2.6rem); }
 nav a, footer a { text-decoration: none; font-size: .95rem; font-weight: 650; }
 nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .3rem; }
-.hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; padding-block: clamp(4rem, 8vw, 7.4rem); }
+.hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding-block: clamp(1.65rem, 3.2vw, 3.5rem) clamp(2rem, 4.5vw, 4.25rem); }
 .eyebrow { display: flex; align-items: center; gap: .65rem; text-transform: uppercase; color: var(--accent); font-weight: 700; font-size: .865rem; letter-spacing: .13em; }
 .eyebrow span { width: .55rem; height: .55rem; background: #7d9639; border-radius: 2px; flex: none; }
 h1, h2 { letter-spacing: -.066em; line-height: 1.02; font-weight: 760; }
@@ -78,9 +78,9 @@ figcaption { text-align: left; color: #c7dccd; font-size: .78rem; letter-spacing
 .hero-diagram a:focus-visible { outline-color: var(--lime); }
 .diagram-logo { width: clamp(1.25rem, 4vw, 2rem); height: auto; flex: none; }
 .diagram-note { color: #c7dccd; font-size: .9rem; margin-top: 1.25rem; }
-.section { padding-block: clamp(3.25rem, 6vw, 5.7rem); }
+.section { padding-block: clamp(2.65rem, 5vw, 4.75rem); }
 .catalogue { background: var(--section); border-block: 1px solid var(--line); }
-.section-intro { margin-block: .85rem 1.8rem; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 2rem; }
+.section-intro { margin-block: .75rem clamp(1.35rem, 2.3vw, 1.8rem); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 2rem; }
 h2 { font-size: clamp(2.35rem, 5vw, 4.3rem); }
 .section-intro p { color: var(--muted); max-width: 24rem; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .85rem; }
@@ -137,7 +137,7 @@ footer { border-top: 1px solid var(--line); }
 }
 /* Workflow overview and screenshot catalogue. */
 article[id] { scroll-margin-top: 1.5rem; }
-.workflow-map { padding-top: 0; }
+.workflow-map { padding-top: clamp(3.25rem, 6vw, 5.5rem); }
 .phase-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .phase-grid > div { border-top: 3px solid #78934e; padding: 1.1rem 0; }
 .phase-grid h3 { font-size: 1.2rem; margin-bottom: .5rem; }
@@ -172,11 +172,6 @@ article[id] { scroll-margin-top: 1.5rem; }
 @media (max-width: 60rem) { .phase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .connection-modes { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) { .app-grid { grid-template-columns: 1fr; } .card-body { padding: 1.2rem; } nav { flex-wrap: wrap; } }
 @media (max-width: 24rem) { .phase-grid { grid-template-columns: 1fr; } }
-
-.theme-picker { display: inline-flex; gap: .45rem; align-items: center; font-size: .9rem; font-weight: 650; }
-.theme-picker[hidden] { display: none; }
-.theme-picker select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--edge); border-radius: .4rem; padding: .4rem .55rem; }
-.theme-picker select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .app-lineup {
   background: var(--section);
@@ -258,3 +253,10 @@ html:has(.screenshot-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mcp-motion-toggle, .mcp-packets { display: none; }
 }
+
+.theme-picker { display: inline-flex; align-items: center; gap: .46rem; min-height: 2.35rem; padding: .25rem .15rem; font: inherit; font-size: .875rem; font-weight: 650; white-space: nowrap; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.theme-picker[hidden] { display: none; }
+.theme-picker:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: .25rem; }
+.theme-picker .theme-track { display: inline-flex; align-items: center; width: 1.95rem; height: 1.1rem; padding: .12rem; border: 1px solid currentColor; border-radius: 1rem; }
+.theme-picker .theme-track::before { content: ""; width: .69rem; height: .69rem; border-radius: 50%; background: currentColor; }
+.theme-picker[aria-checked="true"] .theme-track::before { margin-inline-start: auto; }
