@@ -1,0 +1,11 @@
+# Release retention
+
+Successful build/package entry points call the repository's `Release-Retention.ps1`. The canonical helper and its safety tests live in the sibling DevNotepads repository; each app vendors the helper so it can build independently.
+
+Two validated builds are kept per channel (portable/runtime, Store identity, preview/development, or installer). Each successful invocation gets an immutable snapshot under `artifacts/retained-releases/<channel>/`, including its version, hashes and registered output paths. Rebuilding the same version retains the preceding successful build's bytes. Build-only invocations and `SkipTests` publish invocations do not promote or prune releases. Packaging-only entry points run the project's automated checks before promotion; package validation is not Store certification.
+
+Only registered outputs beneath this repository's `artifacts` directory can be deleted. The current and previous snapshots and their source outputs are protected, including overlapping outputs belonging to other channels. Older outputs are removed only when their contents still match their recorded hashes and they are not tracked by Git, referenced by a process, loaded module, service, scheduled task, desktop/Start menu/pinned shortcut or installed application, or locked by an open file. Reparse points are rejected. A failed reference inspection skips cleanup. Referenced, changed or locked outputs are retained with a warning and reconsidered on a later successful build. Running applications are never stopped.
+
+Retention uses a repository lock and commits each verified snapshot by a directory rename before pruning. Failed or interrupted builds never displace the last working snapshots. Unknown legacy output, external custom output, installed application folders and user data are not swept by filename or age. Existing legacy packages can be registered once after checking their successful validation records; the previous build must be registered before the current build. The initial cleanup and seeded baselines cover the known older release histories.
+
+To verify the shared helper, run `pwsh -File ../DevNotepads/Test-ReleaseRetention.ps1`. It uses a disposable Git repository, real file locks and a temporary shortcut. It does not build or delete application releases.
