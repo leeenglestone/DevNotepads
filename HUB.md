@@ -25,3 +25,9 @@ The first participating app hosts the gateway on loopback. Other running Notepad
 Each checkout vendors the same `Notepad.Hub` source so it builds independently. Keep those copies in sync when changing the routing or registration contract.
 
 To add a participant, start a `LocalHub` with a stable lowercase app name and prefix each tool with that name and a dot. A peer listens on an ephemeral loopback port and sends its name and port to `POST /notepads/register` every two seconds. The gateway expires registrations after eight seconds without renewal. It combines matching tool names at `/hub/mcp` and dispatches peer calls by that prefix. It routes Plan credentials only to Plan.
+
+## Browse live MCP tools
+
+Open **Notepad Hub → Tools**, choose this app or another connected Notepad, then search by name or description. Expand **Inputs, outputs & annotations** for the server-advertised JSON schemas and hints. Refresh repeats MCP discovery on that app's own route. Disconnections and failed requests clear the previous tool list; switching apps cancels outdated requests. Discovery does not invoke tools, enable sharing, or change credentials. Missing descriptions, output schemas and approval metadata are not invented.
+
+The catalogue is available in Agents, Dashboard, Plan, Prompts, RAG, RPA, Spec, SQL, Test and Vibe. Dashboard opens it from **Connections → Notepad Hub**. Command and Harness do not currently host the shared Notepad Hub/MCP server.
