@@ -116,7 +116,8 @@ def render(data):
         status = f'<span class="pill listing-status {status_colour}">{escape(listing)}</span>'
         if partner:
             status += f'<small>{escape(partner["submission"])}</small>'
-            status += f'<small>Checked {escape(data["partnerCheckedOn"])} · {link(app["partnerUrl"], "Partner Center")}</small>'
+            checked_on = partner.get("checkedOn") or data["partnerCheckedOn"]
+            status += f'<small>Checked {escape(checked_on)} · {link(app["partnerUrl"], "Partner Center")}</small>'
         version = local["developed"] or "Unknown"
         developed = f'<strong>{escape(version)}</strong>'
         if local["developed"] and store.get("version") and version_key(local["developed"]) < version_key(store["version"]):
