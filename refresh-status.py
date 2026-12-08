@@ -53,11 +53,16 @@ def local_status(name, relative, workspace):
     texts = {str(p.relative_to(repo)): p.read_text(encoding="utf-8-sig") for p in files}
     all_text = "\n".join(texts.values())
     main_text = "\n".join(t for p, t in texts.items() if "MainWindow" in p or p.endswith("Shell.cs"))
+    hub = repo / ("Notepad.Hub" if name == "Plan" else "src/Notepad.Hub")
+    hub_updates = (hub / "HubStoreUpdates.cs").is_file() and any(
+        "HubStoreUpdates.CheckAsync" in p.read_text(encoding="utf-8-sig")
+        for p in (hub / "Presentation").glob("Hub*.cs"))
     features = {
         "Footer version": "InstalledVersionLabel" in all_text and any(x in main_text for x in ("AppVersionButton", "InstalledVersionText", "AppVersionInfo.Label")),
         "Startup check": "CheckAsync(" in main_text and "GetAppAndOptionalStorePackageUpdatesAsync" in all_text,
         "Store update link": "Newer version available" in main_text and "OpenStore(" in main_text,
         "Notepad Hub": any(x in main_text for x in ("HubButton", "ShowHubStatus", "HubStatusClick")),
+        "Hub Store versions": hub_updates,
         "MCP integration": bool(re.search(r"new LocalHub\(|McpClient|McpServer|McpHost|PlanNotepad.Mcp", all_text)),
     }
     return {"developed": version, "packageEquivalent": f"{version}.0" if version else None,
